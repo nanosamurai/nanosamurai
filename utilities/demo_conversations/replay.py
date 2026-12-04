@@ -158,7 +158,7 @@ def wait_ready(base: str, timeout: float) -> dict:
         time.sleep(3)
 
 
-def track_problems(me: dict, realtime: str | None, refinement: str, final: str) -> list[str]:
+def track_problems(me: dict, realtime: str | None, refinement: str | None, final: str | None) -> list[str]:
     """Check the selected tracks against GET /api/me before a session exists."""
     problems = []
     if realtime:
@@ -168,8 +168,10 @@ def track_problems(me: dict, realtime: str | None, refinement: str, final: str) 
         elif not available[realtime]:
             problems.append(f"realtime track {realtime!r} is offered but not available")
     offered = {(t.get("stage"), t.get("track_id")) for t in me.get("async_tracks") or []}
-    for stage, track in (("refined", refinement), ("final", final)):
-        if (stage, track) not in offered:
+    for stage, track, option in (("refined", refinement, "--refinement-track"), ("final", final, "--final-track")):
+        if not track:
+            problems.append(f"the stack has no default {stage} track; pass {option}")
+        elif (stage, track) not in offered:
             problems.append(f"{stage} track {track!r} is not offered; offered: "
                             f"{sorted(t for s, t in offered if s == stage)}")
     return problems
@@ -190,10 +192,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--reference", type=Path, required=True, help="reference JSON next to the WAV")
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
-    parser.add_argument("--realtime-track", default="faster-whisper")
+    parser.add_argument("--realtime-track", help="defaults to the stack's default realtime track")
     parser.add_argument("--no-realtime", action="store_true", help="stream without realtime transcription")
-    parser.add_argument("--refinement-track", default="whisperx-shared")
-    parser.add_argument("--final-track", default="whisperx-shared")
+    parser.add_argument("--refinement-track", help="defaults to the stack's default refinement track")
+    parser.add_argument("--final-track", help="defaults to the stack's default final track")
     parser.add_argument("--title", help="session title; defaults to the reference title")
     parser.add_argument("--timeout", type=float, default=1200, help="seconds to wait for the final transcript")
     parser.add_argument("--out", type=Path, default=Path(".tmp/demo-replay"))
@@ -203,8 +205,16 @@ def main() -> int:
     reference = json.loads(args.reference.read_text(encoding="utf-8"))
     pcm = _lib.read_wav_as_pcm16le(str(args.reference.with_suffix(".wav")), target_sr=16000)
     me = wait_ready(base, 600)
-    problems = track_problems(me, None if args.no_realtime else args.realtime_track,
-                              args.refinement_track, args.final_track)
+    # Without a track option, use the track that the stack selects for a new session.
+    defaults = me.get("default_tracks") or {}
+    args.realtime_track = args.realtime_track or defaults.get("realtime")
+    args.refinement_track = args.refinement_track or defaults.get("refined")
+    args.final_track = args.final_track or defaults.get("final")
+    problems = []
+    if not args.no_realtime and not args.realtime_track:
+        problems.append("the stack has no default realtime track; pass --realtime-track or --no-realtime")
+    problems += track_problems(me, None if args.no_realtime else args.realtime_track,
+                               args.refinement_track, args.final_track)
     if problems:
         # Stop before a session exists, so that a failed replay leaves nothing behind.
         raise SystemExit("Cannot replay: " + "; ".join(problems))
@@ -221,14 +231,16 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     print(f"session {session_id}; outputs in {out}")
 
-    # Always name the realtime track. Without it, BFF stores its default realtime
-    # track in the session, even when realtime is off.
     params = {
         "session_id": session_id, "lang": reference["language"], "sample_rate": pcm.sample_rate,
-        "realtime": "false" if args.no_realtime else "true", "realtime_tracks": args.realtime_track,
+        "realtime": "false" if args.no_realtime else "true",
         "refined": "true", "refinement_tracks": args.refinement_track,
         "final": "true", "final_tracks": args.final_track, "store_recording": "true",
     }
+    # Name the realtime track whenever one is known. Without it, BFF stores its
+    # default realtime track in the session, even when realtime is off.
+    if args.realtime_track:
+        params["realtime_tracks"] = args.realtime_track
     ws_base = _lib.http_to_ws(base)
     events: queue.Queue[str] = queue.Queue()
     events_app = _lib.start_events_ws(f"{ws_base}/ws/events?session_id={urllib.parse.quote(session_id)}", events)
