@@ -190,7 +190,7 @@ services:
         condition: service_completed_successfully
 
   samuraipersistor:
-    image: ${SAMURAIPERSISTOR_IMAGE:-ghcr.io/nanosamurai/samuraipersistor:sha-362f4941ca7279aa9f0a3261accc879e5470b112}
+    image: ${SAMURAIPERSISTOR_IMAGE:-ghcr.io/nanosamurai/samuraipersistor:sha-8f693186d8e97c27aa6102c871cd7c19f686178a@sha256:8e538da26f3ad591a01160d10ff2f26e6739a82e53b7b9a8cf9dd680cc6b9e76}
     restart: unless-stopped
     ports:
       - "${COMPOSE_BIND_IP:-127.0.0.1}:8010:8010"
