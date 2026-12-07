@@ -1,0 +1,221 @@
+{
+  "id": "cardiology-consultation",
+  "title": "Demo: cardiology consultation",
+  "language": "en",
+  "synthetic": true,
+  "tts": {
+    "model": "hexgrad/Kokoro-82M",
+    "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "model_license": "Apache-2.0",
+    "kokoro_version": "0.9.4"
+  },
+  "speakers": [
+    {
+      "id": "doctor",
+      "name": "Dr. Ines Halloran",
+      "role": "Cardiologist",
+      "voice": "af_heart"
+    },
+    {
+      "id": "patient",
+      "name": "Peter",
+      "role": "Patient",
+      "voice": "am_michael"
+    }
+  ],
+  "sample_rate": 16000,
+  "duration": 175.161,
+  "terms": [
+    "palpitations",
+    "ECG",
+    "paroxysmal atrial fibrillation",
+    "130 beats per minute",
+    "type 2 diabetes",
+    "Ramipril",
+    "metformin",
+    "81 milligrams",
+    "142 over 88",
+    "transthoracic echocardiogram",
+    "left ventricular ejection fraction",
+    "55%",
+    "mitral regurgitation",
+    "left atrium",
+    "Troponin",
+    "NT-proBNP",
+    "310",
+    "LDL cholesterol",
+    "158",
+    "HbA1c",
+    "7.1%",
+    "CHA₂DS₂-VASc",
+    "apixaban",
+    "5 milligrams twice daily",
+    "exertional chest pain",
+    "coronary CT angiography",
+    "bisoprolol",
+    "2.5 milligrams once daily",
+    "Atorvastatin",
+    "40 milligrams",
+    "seven-day Holter monitor",
+    "15 minutes",
+    "January 7th"
+  ],
+  "segments": [
+    {
+      "speaker": "doctor",
+      "start": 0.5,
+      "end": 7.945,
+      "text": "Good morning, Peter. I'm Dr. Halloran. Your family doctor referred you for chest pain and palpitations. What's been happening?"
+    },
+    {
+      "speaker": "patient",
+      "start": 8.424,
+      "end": 14.137,
+      "text": "For two months, my chest gets tight when I climb stairs. It eases after a few minutes of rest."
+    },
+    {
+      "speaker": "doctor",
+      "start": 14.937,
+      "end": 16.353,
+      "text": "Does it ever come on at rest?"
+    },
+    {
+      "speaker": "patient",
+      "start": 16.834,
+      "end": 19.049,
+      "text": "No, only when I'm exerting myself."
+    },
+    {
+      "speaker": "doctor",
+      "start": 19.437,
+      "end": 20.68,
+      "text": "And the palpitations?"
+    },
+    {
+      "speaker": "patient",
+      "start": 21.46,
+      "end": 27.325,
+      "text": "Every couple of weeks my heart races and feels irregular for a few hours. Then it just stops."
+    },
+    {
+      "speaker": "doctor",
+      "start": 27.94,
+      "end": 38.863,
+      "text": "Mm-hm. Your doctor caught an episode on an ECG: atrial fibrillation at 130 beats per minute that stopped on its own. That's paroxysmal atrial fibrillation."
+    },
+    {
+      "speaker": "patient",
+      "start": 39.238,
+      "end": 39.805,
+      "text": "Right."
+    },
+    {
+      "speaker": "doctor",
+      "start": 40.578,
+      "end": 43.74,
+      "text": "You also have high blood pressure and type 2 diabetes?"
+    },
+    {
+      "speaker": "patient",
+      "start": 44.402,
+      "end": 53.875,
+      "text": "Yes. Ramipril, 5 milligrams daily, and metformin. Last month I started aspirin, 81 milligrams. I quit smoking six years ago."
+    },
+    {
+      "speaker": "doctor",
+      "start": 54.6,
+      "end": 70.666,
+      "text": "Let me examine you. Blood pressure is 142 over 88, and your pulse is regular at 72. I'll listen to your heart now. Breathe normally. There's a soft murmur at the apex. Deep breath in, and out. Your lungs are clear, and no ankle swelling."
+    },
+    {
+      "speaker": "patient",
+      "start": 71.076,
+      "end": 72.495,
+      "text": "Is the murmur a problem?"
+    },
+    {
+      "speaker": "doctor",
+      "start": 72.853,
+      "end": 87.375,
+      "text": "That fits your echo from this morning. The transthoracic echocardiogram shows a left ventricular ejection fraction of 55%, which is normal. There's mild mitral regurgitation, and the left atrium is mildly enlarged."
+    },
+    {
+      "speaker": "patient",
+      "start": 88.098,
+      "end": 88.725,
+      "text": "Okay."
+    },
+    {
+      "speaker": "doctor",
+      "start": 89.158,
+      "end": 105.433,
+      "text": "Troponin is normal, so there's no heart muscle damage. NT-proBNP is mildly raised at 310. Your LDL cholesterol is 158, which is too high, and your HbA1c is 7.1%. Kidney function is normal."
+    },
+    {
+      "speaker": "patient",
+      "start": 106.045,
+      "end": 107.447,
+      "text": "What does that mean for me?"
+    },
+    {
+      "speaker": "doctor",
+      "start": 108.007,
+      "end": 120.177,
+      "text": "First, your CHA₂DS₂-VASc score is 2, for blood pressure and diabetes. That stroke risk is high enough for a blood thinner. I'll start apixaban, 5 milligrams twice daily, and you'll stop the aspirin."
+    },
+    {
+      "speaker": "patient",
+      "start": 120.879,
+      "end": 122.538,
+      "text": "Stop the aspirin completely?"
+    },
+    {
+      "speaker": "doctor",
+      "start": 122.935,
+      "end": 140.951,
+      "text": "Yes. Both together raise your bleeding risk. Second, the exertional chest pain could mean narrowed coronary arteries, so I'm ordering a coronary CT angiography. I'm also starting bisoprolol, 2.5 milligrams once daily. It slows your heart rate and can ease the chest pain."
+    },
+    {
+      "speaker": "patient",
+      "start": 141.405,
+      "end": 142.623,
+      "text": "And the cholesterol?"
+    },
+    {
+      "speaker": "doctor",
+      "start": 143.078,
+      "end": 154.594,
+      "text": "Atorvastatin, 40 milligrams every evening. We'll recheck lipids and liver tests in eight weeks. And I'm ordering a seven-day Holter monitor to see how often the fibrillation happens."
+    },
+    {
+      "speaker": "patient",
+      "start": 155.393,
+      "end": 156.883,
+      "text": "That's a lot of new pills."
+    },
+    {
+      "speaker": "doctor",
+      "start": 157.491,
+      "end": 165.092,
+      "text": "It is. The nurse will give you a written list. If you get chest pain at rest, or pain lasting over 15 minutes, call an ambulance."
+    },
+    {
+      "speaker": "patient",
+      "start": 165.577,
+      "end": 166.406,
+      "text": "Understood."
+    },
+    {
+      "speaker": "doctor",
+      "start": 166.72,
+      "end": 172.255,
+      "text": "I'll see you in six weeks, on Thursday, January 7th, with the CT and Holter results."
+    },
+    {
+      "speaker": "patient",
+      "start": 173.028,
+      "end": 174.161,
+      "text": "Thank you, Doctor."
+    }
+  ]
+}

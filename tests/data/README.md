@@ -12,5 +12,15 @@ personal information. The same file is in the Xamurai repository. Text:
 > the speaker labels, and the punctuation. This sample contains no personal
 > information.
 
-The recording is test data only. Do not replace it with customer audio or
+`demo-conversations/` holds two synthetic English conversations with reference
+JSON files: `cardiology-consultation.wav` and `go-to-market-call.wav`.
+Kokoro-82M (`hexgrad/Kokoro-82M`, revision
+`f3ff3571791e39611d31c381e3a41a3af07b4987`) generated the speech from fictional
+scripts. The model weights and the voices `af_heart`, `am_michael`, `bf_emma`
+and `bm_george` are licensed under Apache-2.0, which allows public use of the
+generated audio. The recordings contain no real voice, person, patient or
+company. The same files, their scripts and the generator are in the
+[Xamurai repository](https://github.com/nanosamurai/xamurai/blob/master/docs/demo-conversations.md).
+
+The recordings are test data only. Do not replace them with customer audio or
 recordings of people without documented rights and speaker consent.

@@ -20,6 +20,7 @@ Use [Choose models](models/README.md) to add, replace, or stop model services.
 - [Operations and observability](operations-and-observability.md)
 - [Deployment and security boundaries](deployment-and-security.md)
 - [Developer smoke-test runbook](smoke-tests.md)
+- [Demo conversations](demo-conversations.md)
 - [Troubleshooting](troubleshooting.md)
 - [Image release policy](image-release-policy.md)
 

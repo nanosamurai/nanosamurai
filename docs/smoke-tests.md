@@ -35,6 +35,7 @@ The scripts use the synthetic English [test audio](../tests/data/README.md) by d
 Allow more time for first-use model loading. Each command must exit successfully.
 Use `--help` for options. Check only the stages enabled in your test stack.
 After a UI or playback change, also record a session in the browser, open its saved results, and play the audio.
+To measure word error rate and speaker labels on two longer conversations, replay a [demo conversation](demo-conversations.md).
 
 ## Check the models
 
