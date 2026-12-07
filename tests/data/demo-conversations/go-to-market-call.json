@@ -1,0 +1,218 @@
+{
+  "id": "go-to-market-call",
+  "title": "Demo: go-to-market review",
+  "language": "en",
+  "synthetic": true,
+  "tts": {
+    "model": "hexgrad/Kokoro-82M",
+    "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "model_license": "Apache-2.0",
+    "kokoro_version": "0.9.4"
+  },
+  "speakers": [
+    {
+      "id": "sales",
+      "name": "Oliver",
+      "role": "Head of Sales",
+      "voice": "bm_george"
+    },
+    {
+      "id": "marketing",
+      "name": "Maya",
+      "role": "Head of Marketing",
+      "voice": "bf_emma"
+    }
+  ],
+  "sample_rate": 16000,
+  "duration": 149.43,
+  "terms": [
+    "Q3",
+    "14.2 million",
+    "ARR",
+    "9%",
+    "Q2",
+    "1.2 million",
+    "North America",
+    "21%",
+    "EMEA",
+    "27%",
+    "24%",
+    "churn",
+    "1.8%",
+    "2.3%",
+    "customer acquisition cost",
+    "$18,400",
+    "16 months",
+    "Q4",
+    "4.2 million",
+    "3.1 times",
+    "Pro plan",
+    "$49",
+    "$59",
+    "February 1st",
+    "12 months",
+    "prepay",
+    "15%",
+    "webinar",
+    "February 2nd",
+    "December 4th",
+    "FAQ",
+    "December 11th",
+    "December 8th",
+    "December 18th",
+    "CAC",
+    "January 14th"
+  ],
+  "segments": [
+    {
+      "speaker": "marketing",
+      "start": 0.5,
+      "end": 2.713,
+      "text": "Hi Oliver. Have you got the Q3 numbers?"
+    },
+    {
+      "speaker": "sales",
+      "start": 3.021,
+      "end": 9.65,
+      "text": "I have. We closed the quarter at 14.2 million in ARR. That's up 9% on Q2."
+    },
+    {
+      "speaker": "marketing",
+      "start": 10.438,
+      "end": 12.469,
+      "text": "Nice. How much of that was new business?"
+    },
+    {
+      "speaker": "sales",
+      "start": 12.809,
+      "end": 20.204,
+      "text": "Net new ARR was 1.2 million. Expansion was strong, but new logos were light in North America."
+    },
+    {
+      "speaker": "marketing",
+      "start": 20.984,
+      "end": 22.116,
+      "text": "What happened there?"
+    },
+    {
+      "speaker": "sales",
+      "start": 22.49,
+      "end": 32.327,
+      "text": "Our win rate dropped to 21%. EMEA is at 27%, so overall we're at 24%. We lost several deals on price."
+    },
+    {
+      "speaker": "marketing",
+      "start": 33.056,
+      "end": 34.211,
+      "text": "Right. And churn?"
+    },
+    {
+      "speaker": "sales",
+      "start": 34.554,
+      "end": 42.519,
+      "text": "Gross revenue churn was 1.8% for the quarter, down from 2.3%. Retention is getting better."
+    },
+    {
+      "speaker": "marketing",
+      "start": 43.078,
+      "end": 51.373,
+      "text": "Mm-hm. On my side, customer acquisition cost went up. We're at $18,400 per new customer, and payback is now 16 months."
+    },
+    {
+      "speaker": "sales",
+      "start": 51.807,
+      "end": 54.188,
+      "text": "That's high. Which channels are driving it?"
+    },
+    {
+      "speaker": "marketing",
+      "start": 54.971,
+      "end": 61.875,
+      "text": "Mostly paid search in North America. Events in EMEA are doing much better. They bring in about a third of our pipeline."
+    },
+    {
+      "speaker": "sales",
+      "start": 62.309,
+      "end": 69.51,
+      "text": "Good. Speaking of pipeline, Q4 stands at 4.2 million. That's about 3.1 times our target."
+    },
+    {
+      "speaker": "marketing",
+      "start": 69.88,
+      "end": 76.821,
+      "text": "That's healthy. Let's talk pricing. Are we still moving the Pro plan from $49 to $59 per seat per month?"
+    },
+    {
+      "speaker": "sales",
+      "start": 77.564,
+      "end": 85.529,
+      "text": "Yes, for new customers only, from Monday, February 1st. Existing customers keep their current price for 12 months."
+    },
+    {
+      "speaker": "marketing",
+      "start": 85.91,
+      "end": 87.685,
+      "text": "And the annual prepay discount?"
+    },
+    {
+      "speaker": "sales",
+      "start": 88.034,
+      "end": 93.104,
+      "text": "15%. That should help in North America. The reps can't go beyond that."
+    },
+    {
+      "speaker": "marketing",
+      "start": 93.9,
+      "end": 106.687,
+      "text": "Okay. For the campaign, I don't want to launch over the holidays. The EMEA webinar series starts in mid-January, and the North America paid campaign goes live on Tuesday, February 2nd, the day after the price change."
+    },
+    {
+      "speaker": "sales",
+      "start": 107.18,
+      "end": 111.029,
+      "text": "That works. But the reps need the new pricing page before then."
+    },
+    {
+      "speaker": "marketing",
+      "start": 111.563,
+      "end": 113.888,
+      "text": "Agreed. Let's go through the action items."
+    },
+    {
+      "speaker": "sales",
+      "start": 114.434,
+      "end": 120.357,
+      "text": "I'll send finance the updated Q4 forecast by region by Friday, December 4th."
+    },
+    {
+      "speaker": "marketing",
+      "start": 121.024,
+      "end": 126.253,
+      "text": "I'll draft the pricing page and the FAQ for the new plans by Friday, December 11th."
+    },
+    {
+      "speaker": "sales",
+      "start": 126.735,
+      "end": 132.952,
+      "text": "I'll brief the North America team on the 15% discount limit by Tuesday, December 8th."
+    },
+    {
+      "speaker": "marketing",
+      "start": 133.593,
+      "end": 138.993,
+      "text": "And I'll book the EMEA webinar dates and confirm the speakers by Friday, December 18th."
+    },
+    {
+      "speaker": "sales",
+      "start": 139.537,
+      "end": 145.514,
+      "text": "Last one. We both review CAC by channel at our sync on Thursday, January 14th."
+    },
+    {
+      "speaker": "marketing",
+      "start": 146.026,
+      "end": 148.43,
+      "text": "Perfect. I'll send a summary after this call."
+    }
+  ]
+}
