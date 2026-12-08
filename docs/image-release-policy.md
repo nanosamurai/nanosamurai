@@ -13,6 +13,16 @@ amd64 Temurin `21.0.13.1+2` runtime for CVE-2026-114938. An existing
 `SAMURAIBFF_IMAGE` override takes precedence; update or remove an older override
 to select this release. Application settings and database migrations are unchanged.
 
+Persistor also pins the published digest. Its amd64 image runs Clojure 1.12.3
+on Temurin `21.0.13.1+2` and disables Base64 intrinsics at startup. If your
+`.env` sets `SAMURAIPERSISTOR_IMAGE`, update or remove that override to use
+the patched release. [Persistor PR #41](https://github.com/nanosamurai/samuraipersistor/pull/41)
+
+The December 2026 qualification pulled the digest anonymously and checked the
+base and observability Compose configurations. In an isolated base-stack test,
+Persistor returned ready and stored a synthetic final transcript from Kafka in
+PostgreSQL.
+
 Keep local source-build image selections and enrollment calibration in the
 ignored `.env` or `docker-compose.local-asr.yml`, selected explicitly with `-f`.
 Do not commit these machine-local overrides or promote newly built images into
