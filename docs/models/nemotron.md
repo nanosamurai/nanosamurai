@@ -61,7 +61,7 @@ limit. With two four-slot replicas the configured ceiling is eight active
 streams. Measure latency and GPU memory on your hardware before raising either
 setting or enabling Sortformer speaker labels. The four-stream ASR probe used
 the default 560 ms chunk on a 24 GB RTX 5090 Laptop GPU. See the [native batch
-qualification](https://github.com/nanosamurai/xamurai/blob/master/docs/nemotron-batching.md).
+qualification](https://github.com/nanosamurai/xamurai/blob/2b721e992a822de263770f3e54643d82b40719ae/docs/nemotron-batching.md).
 
 When every replica is full, a new stream is refused before it sends audio.
 See [Troubleshooting](../troubleshooting.md) for the related log messages.
@@ -114,6 +114,8 @@ NEMOTRON_ENROLL_BACKEND=s3_manifest
 
 Repeat your `up -d` command to apply the change.
 Set `NEMOTRON_DIARIZATION=false` and `NEMOTRON_ENROLL_BACKEND=disabled` to turn both features off.
+
+See the [concurrent replay and live scale-out tests](../performance/README.md) for whole-stack measurements.
 
 Nemotron and its speaker models do not need a Hugging Face token.
 Sortformer supports up to four speakers per continuous stream.
