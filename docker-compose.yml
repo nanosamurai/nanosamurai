@@ -306,6 +306,7 @@ services:
     restart: unless-stopped
     environment:
       REFINEMENT_TRACK_ID: parakeet
+      PARAKEET_MAX_INFLIGHT: ${PARAKEET_REFINEMENT_MAX_INFLIGHT:-2}
       KAFKA_BOOTSTRAP: broker:29092
       KAFKA_GROUP_ID: refinement.parakeet
     volumes:
@@ -320,6 +321,7 @@ services:
     restart: unless-stopped
     environment:
       FINALIZER_TRACK_ID: parakeet
+      PARAKEET_MAX_INFLIGHT: ${PARAKEET_FINALIZER_MAX_INFLIGHT:-1}
       KAFKA_BOOTSTRAP: broker:29092
       KAFKA_GROUP_ID_FINALIZER: finalizer.parakeet
       S3_ENDPOINT: http://localstack:4566
