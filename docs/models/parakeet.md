@@ -58,6 +58,8 @@ Equal labels in different windows do not prove that the speaker is the same.
 
 The whole recording is loaded for the final transcript, so long recordings need more memory.
 
+With batching-capable images, start with one worker per stage. `PARAKEET_REFINEMENT_MAX_INFLIGHT` defaults to 2 and `PARAKEET_FINALIZER_MAX_INFLIGHT` to 1 (range 1–8). Add a second single-call finalizer if completed recordings queue up and GPU memory permits. For four live streams on the tested 24 GB laptop, use one Nemotron process with `NEMOTRON_RT_SERVING_MAX_SESSIONS=4`. The current `sha-c3b6ee4…` images predate batching. Override both Parakeet image tags to use a build containing the worker change.
+
 Use [developer smoke tests](../smoke-tests.md#check-the-models) to verify both stages.
 See the [Xamurai pipeline guide](https://github.com/nanosamurai/xamurai/blob/master/docs/parakeet-refinement.md)
 for worker settings and timing details.
