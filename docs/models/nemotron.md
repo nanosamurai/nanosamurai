@@ -40,31 +40,19 @@ Set the value in `.env` and repeat your `up -d` command.
 
 ## Streams and replicas
 
-One Nemotron container admits one active stream by default. To run four streams
-on one copy of the Q8 model, set the following values in `.env`.
+One container admits one active stream by default. To allow up to four streams to
+share one model, set `NEMOTRON_RT_SERVING_MAX_SESSIONS=4` in `.env`. After active
+recordings finish, run `docker compose up -d --no-deps nemotron-rtservice` to apply
+the setting. The recognizer can batch work from streams as audio arrives.
 
-```dotenv
-NEMOTRON_RT_SERVING_MAX_SESSIONS=4
-NEMOTRON_RTSERVICE_REPLICAS=1
-NEMOTRON_DIARIZATION=false
-```
+`NEMOTRON_RTSERVICE_REPLICAS` sets the number of containers. Each loads its own
+model into GPU memory. Two replicas with four slots each can admit up to eight
+streams. Check latency and GPU memory with your speaker settings before raising
+either limit. See [Troubleshooting](../troubleshooting.md) if all slots are busy.
 
-After active recordings finish, run `docker compose up -d --no-deps nemotron-rtservice`.
-The setting applies when Compose recreates the container. A value above one
-enables native microbatching across independent streams. Each stream has its
-own cache. The encoder and RNN-T decoder can process compatible work together.
-Four is an admission ceiling. Actual batch widths vary with audio arrival times
-and the decoder state. Set the value to `1` to restore the single-stream setup.
-
-Each additional replica loads a separate model copy and has its own admission
-limit. With two four-slot replicas the configured ceiling is eight active
-streams. Measure latency and GPU memory on your hardware before raising either
-setting or enabling Sortformer speaker labels. The four-stream ASR probe used
-the default 560 ms chunk on a 24 GB RTX 5090 Laptop GPU. See the [native batch
-qualification](https://github.com/nanosamurai/xamurai/blob/2b721e992a822de263770f3e54643d82b40719ae/docs/nemotron-batching.md).
-
-When every replica is full, a new stream is refused before it sends audio.
-See [Troubleshooting](../troubleshooting.md) for the related log messages.
+To add a replica while recordings are active, use a BFF image that includes
+[live replica discovery](https://github.com/nanosamurai/samuraibff/pull/195).
+With the current Compose pin, start the intended replicas before starting the BFF.
 
 ## Languages
 
@@ -114,8 +102,6 @@ NEMOTRON_ENROLL_BACKEND=s3_manifest
 
 Repeat your `up -d` command to apply the change.
 Set `NEMOTRON_DIARIZATION=false` and `NEMOTRON_ENROLL_BACKEND=disabled` to turn both features off.
-
-See the [concurrent replay and live scale-out tests](../performance/README.md) for whole-stack measurements.
 
 Nemotron and its speaker models do not need a Hugging Face token.
 Sortformer supports up to four speakers per continuous stream.
