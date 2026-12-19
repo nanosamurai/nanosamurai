@@ -58,6 +58,16 @@ Equal labels in different windows do not prove that the speaker is the same.
 
 The whole recording is loaded for the final transcript, so long recordings need more memory.
 
+Both workers use [release 05052461](https://github.com/nanosamurai/xamurai/actions/runs/50285184580),
+which includes native batching and the fix for missing speech at the end of long
+recordings. Older `PARAKEET_REFINEMENT_IMAGE` and `PARAKEET_FINALIZER_IMAGE`
+overrides take precedence over the bundled images.
+
+Start with one worker per stage. `PARAKEET_REFINEMENT_MAX_INFLIGHT` defaults to
+2 independent sessions per refiner. `PARAKEET_FINALIZER_MAX_INFLIGHT` defaults
+to 1 recording per finalizer. Both accept 1–8. If completed recordings queue
+up and GPU memory permits, add a second single-call finalizer.
+
 Use [developer smoke tests](../smoke-tests.md#check-the-models) to verify both stages.
 See the [Xamurai pipeline guide](https://github.com/nanosamurai/xamurai/blob/master/docs/parakeet-refinement.md)
 for worker settings and timing details.
