@@ -7,11 +7,10 @@ image-selection mechanism for the evaluator. Image environment variables are
 optional overrides for local development, evaluation of another immutable
 release, or rollback; users do not need to set them for the normal quickstart.
 
-The BFF pin also includes its registry digest. It selects the release from
-[BFF PR #194](https://github.com/nanosamurai/samuraibff/pull/194), with the fixed
-amd64 Temurin `21.0.13.1+2` runtime for CVE-2026-114938. An existing
-`SAMURAIBFF_IMAGE` override takes precedence; update or remove an older override
-to select this release. Application settings and database migrations are unchanged.
+The BFF pin includes the registry digest of [release 7698d785](https://github.com/nanosamurai/samuraibff/actions/runs/50271871920).
+It adds [live replica discovery](https://github.com/nanosamurai/samuraibff/pull/195)
+and keeps the patched amd64 Temurin `21.0.13.1+2` runtime for CVE-2026-114938.
+If you set `SAMURAIBFF_IMAGE`, update or remove the override to use this release.
 
 Keep local source-build image selections and enrollment calibration in the
 ignored `.env` or `docker-compose.local-asr.yml`, selected explicitly with `-f`.
