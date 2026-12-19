@@ -45,9 +45,9 @@ HTTP 500, run `docker compose logs --tail=200 samuraibff`:
   `RTSERVICE_IMAGE`, or `QWEN_RTSERVICE_IMAGE` override in `.env` selects an
   older image without admission support. Remove the override or select the
   default pin.
-- `Realtime replica full`: another recording uses the same container. Wait
-  until it finishes and retry, or add a Nemotron replica with
-  `NEMOTRON_RTSERVICE_REPLICAS=2`.
+- `Realtime replica full`: every offered slot on the selected replica is in use.
+  Retry after a recording ends. For sustained concurrency, see the
+  [Nemotron batching and replica settings](models/nemotron.md#streams-and-replicas).
 
 ## Database is empty after an upgrade or `down`
 

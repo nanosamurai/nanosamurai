@@ -40,16 +40,21 @@ Set the value in `.env` and repeat your `up -d` command.
 
 ## Streams and replicas
 
-One Nemotron container runs by default. It accepts one active stream.
-To serve two streams at the same time, set this in `.env` and repeat your `up -d` command:
+One container admits one active stream by default. To allow up to four streams to
+share one model, set `NEMOTRON_RT_SERVING_MAX_SESSIONS=4` in `.env`. After active
+recordings finish, run `docker compose up -d --no-deps nemotron-rtservice` to apply
+the setting. The recognizer can batch work from streams as audio arrives.
 
-```dotenv
-NEMOTRON_RTSERVICE_REPLICAS=2
-```
+`NEMOTRON_RTSERVICE_REPLICAS` sets the number of containers. Each loads its own
+model into GPU memory. Two replicas with four slots each can admit up to eight
+streams. Check latency and GPU memory with your speaker settings before raising
+either limit. See [Troubleshooting](../troubleshooting.md) if all slots are busy.
 
-Each replica loads its own model copy into GPU memory.
-When every replica is busy, Nemotron rejects a new realtime stream before it reads audio.
-See [Troubleshooting](../troubleshooting.md) for the related log messages.
+The bundled BFF discovers new replicas while recordings are active. Existing
+streams stay on their original replica. To add a second container, set
+`NEMOTRON_RTSERVICE_REPLICAS=2` and run the same Compose command. Allow time
+for model startup and DNS refresh before starting another call. Wait for
+recordings to finish before reducing the replica count.
 
 ## Languages
 
