@@ -302,7 +302,7 @@ services:
       endpoint_mode: dnsrr
 
   parakeet-refinement:
-    image: ${PARAKEET_REFINEMENT_IMAGE:-ghcr.io/nanosamurai/xamurai-parakeet-refinement:sha-c3b6ee476908f7b0b13ba88a295b3b260e404863}
+    image: ${PARAKEET_REFINEMENT_IMAGE:-ghcr.io/nanosamurai/xamurai-parakeet-refinement:sha-050524616a609044ed6fbe206f522a0fed6adb57@sha256:55f2dceb42ae17cc6afbc998936daa555fff4dfe281469996ad67534ce1e0452}
     restart: unless-stopped
     environment:
       REFINEMENT_TRACK_ID: parakeet
@@ -317,7 +317,7 @@ services:
         condition: service_completed_successfully
 
   parakeet-finalizer:
-    image: ${PARAKEET_FINALIZER_IMAGE:-ghcr.io/nanosamurai/xamurai-parakeet-finalizer:sha-c3b6ee476908f7b0b13ba88a295b3b260e404863}
+    image: ${PARAKEET_FINALIZER_IMAGE:-ghcr.io/nanosamurai/xamurai-parakeet-finalizer:sha-050524616a609044ed6fbe206f522a0fed6adb57@sha256:03c74c1ff166540c2df5aef19c29bdb30abc37f4662337b38a5d1a1f913beca3}
     restart: unless-stopped
     environment:
       FINALIZER_TRACK_ID: parakeet
