@@ -50,9 +50,11 @@ model into GPU memory. Two replicas with four slots each can admit up to eight
 streams. Check latency and GPU memory with your speaker settings before raising
 either limit. See [Troubleshooting](../troubleshooting.md) if all slots are busy.
 
-To add a replica while recordings are active, use a BFF image that includes
-[live replica discovery](https://github.com/nanosamurai/samuraibff/pull/195).
-With the current Compose pin, start the intended replicas before starting the BFF.
+The bundled BFF discovers new replicas while recordings are active. Existing
+streams stay on their original replica. To add a second container, set
+`NEMOTRON_RTSERVICE_REPLICAS=2` and run the same Compose command. Allow time
+for model startup and DNS refresh before starting another call. Wait for
+recordings to finish before reducing the replica count.
 
 ## Languages
 
